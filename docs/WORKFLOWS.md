@@ -388,7 +388,7 @@ A closed programme must not lose its historic data or audit trail.
 3. Calculate monthly financial totals.
 4. Calculate outstanding differences.
 5. Generate the Excel reporting output.
-6. Update the approved workbook or produce an export.
+6. Update the approved workbook on sharepoint.
 7. Verify that the update completed successfully.
 8. Record the export/update status.
 9. Allow authorised officers to retrieve the latest workbook.
