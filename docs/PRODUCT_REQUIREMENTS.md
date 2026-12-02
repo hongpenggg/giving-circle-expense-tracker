@@ -161,6 +161,26 @@ Supported categories:
 
 The original uploaded file must be retained.
 
+The platform must support receiving images and documents through WhatsApp.
+
+Supported formats should include:
+- JPEG / JPG.
+- PNG.
+- PDF.
+
+The system shall:
+- Download incoming WhatsApp media.
+- Preserve the original image or document.
+- Store the file in the designated SharePoint document repository.
+- Associate the file with the correct family.
+- Record the upload date and time.
+- Process supported images and documents through the OCR pipeline.
+- Retain original files even when extraction fails.
+
+SharePoint must organise documents using an agreed structure based on programme, family and reporting period.
+
+An alternative family-facing upload channel may be introduced later if WhatsApp is insufficient.
+
 ### FR-005: Document Collection
 
 Documents must be stored in a draft collection before formal submission.
