@@ -360,7 +360,62 @@ A closed programme must not lose its historic data or audit trail.
 
 ---
 
-## 15. Important State Machines
+## 15. Workflow N — Monthly Contribution and Expenditure Reconciliation
+
+**Actors:** NVPC Administrator and System
+
+1. Record GC member contributions received.
+2. Associate contributions with the relevant programme and family allocation.
+3. Aggregate contributions by month.
+4. Retrieve uploaded receipts and supporting documents.
+5. Aggregate expenditure by family and month.
+6. Exclude duplicate evidence from expenditure calculations.
+7. Retrieve validated expenditure totals.
+8. Compare monthly amounts raised against expenditure.
+9. Identify non-allowable expenditure and outstanding review cases.
+10. Calculate the difference between amount raised and amount spent.
+11. Generate financial reconciliation alerts where applicable.
+12. Update the monthly Excel reporting workbook.
+13. Record the update and its timestamp.
+14. Make monthly figures available on the administrative dashboard.
+
+---
+
+## 16. Workflow O — Excel Reporting
+
+1. Retrieve authorised monthly contribution data from Azure SQL.
+2. Retrieve corresponding expenditure data.
+3. Calculate monthly financial totals.
+4. Calculate outstanding differences.
+5. Generate the Excel reporting output.
+6. Update the approved workbook or produce an export.
+7. Verify that the update completed successfully.
+8. Record the export/update status.
+9. Allow authorised officers to retrieve the latest workbook.
+
+Updates must be idempotent. Re-running an export must not duplicate previously exported financial records.
+
+---
+
+## 17. Workflow P — Receipt Inactivity Alert
+
+**Actor:** Scheduled Monitoring Service
+
+1. Retrieve funding records and their received dates.
+2. Identify families with funding received.
+3. Check whether qualifying expenditure receipts have been uploaded.
+4. Determine the date of the latest qualifying receipt.
+5. Calculate the elapsed time since funding receipt or latest qualifying receipt, according to the approved monitoring rule.
+6. If the configured one-month period is exceeded, generate an alert.
+7. Notify the designated NVPC officer and/or Charity Partner.
+8. Record the alert and notification.
+9. Monitor the case until supporting evidence is received or an authorised officer resolves it.
+
+An alert must not be generated repeatedly without updating the existing open case. Repeated notifications should follow a configurable escalation policy.
+
+---
+
+## 18. Important State Machines
 
 ### Document State
 
@@ -395,4 +450,3 @@ Transitions must be validated by the backend.
 - `CLOSED`
 
 All state changes must be auditable.
-
