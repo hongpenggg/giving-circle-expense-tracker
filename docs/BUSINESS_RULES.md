@@ -275,7 +275,97 @@ Critical fields include:
 
 The threshold and handling policy must be calibrated through pilot testing.
 
-## 12. Validation Outcome
+## 12. Monthly Amount Raised Versus Amount Spent
+
+**Rule ID:** `FUND-002`
+
+Purpose: Identify monthly expenditure that is lower than the amount raised.
+
+Inputs:
+- Monthly GC contributions received.
+- Monthly expenditure.
+- Relevant family and programme.
+- Reporting month.
+
+Calculation:
+
+`Difference = Amount Raised - Total Amount Spent`
+
+When:
+
+`Total Amount Spent < Amount Raised`
+
+Generate:
+
+`UNDERSPEND_REVIEW`
+
+The alert must show the difference and underlying records.
+
+Important:
+- This is a monitoring rule, not an automatic expense rejection.
+- Do not assume that all funds raised in a month must be spent in that same month.
+- The programme owner must approve whether reconciliation is monthly, cumulative or based on funding receipt cohorts.
+- Pending and unvalidated receipts must be distinguished from validated expenditure.
+- Refunds and adjustments must be handled explicitly.
+
+## 13. Non-Allowable Expenditure Flag
+
+**Rule ID:** `EXP-002`
+
+When an expense does not comply with an approved allowable-expense rule, the system must:
+- Flag the expense.
+- Record the applicable rule.
+- Record the extracted expense description and amount.
+- Generate a validation result.
+- Route uncertain cases for review.
+- Include the expense in exception reporting.
+
+An AI-generated classification alone must not constitute a final rejection.
+
+## 14. No-Receipt Inactivity
+
+**Rule ID:** `FUND-003`
+
+Purpose: Identify families that have received funding but have not submitted qualifying expenditure receipts within the configured monitoring period.
+
+Proposed threshold: One calendar month.
+
+Inputs:
+- Funding received date.
+- Latest qualifying receipt upload date.
+- Family.
+- Programme.
+- Monitoring configuration.
+
+Generate an alert when the applicable monitoring period has elapsed without qualifying evidence.
+
+The exact definition of a qualifying receipt, the start date for monitoring, calendar-month calculation and treatment of partial receipts must be confirmed by the programme owner.
+
+The system must distinguish:
+- No receipt uploaded.
+- Receipt uploaded but OCR processing is pending.
+- Receipt uploaded but validation is pending.
+- Receipt submitted and validated.
+
+An open inactivity alert must be resolved or updated when qualifying evidence is received.
+
+## 15. Monthly Excel Reconciliation
+
+**Rule ID:** `RPT-001`
+
+Generate monthly figures for:
+- Amount raised.
+- Total expenditure submitted.
+- Total expenditure validated.
+- Difference between amount raised and expenditure.
+- Non-allowable expenditure exceptions.
+- Receipt submission status.
+
+Use Azure SQL as the authoritative data source.
+
+Excel updates must be traceable and idempotent.
+
+## 16. Validation Outcome
 
 Each rule execution must generate:
 
@@ -302,7 +392,7 @@ Do not use `APPROVED` to mean that OCR or automated checks passed.
 
 Reserve formal acceptance or approval for the authorised programme process.
 
-## 13. Rule Execution Principles
+## 17. Rule Execution Principles
 
 - Rules must be deterministic.
 - Rules must be independently testable.
