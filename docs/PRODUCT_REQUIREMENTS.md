@@ -315,6 +315,98 @@ When a programme reaches closure:
 
 Closure must be controlled and auditable.
 
+### FR-017: Monthly GC Member Contribution Tracking
+
+The system shall support recording contributions raised from individual Giving Circles members.
+
+Each contribution record must capture:
+- GC member.
+- Contribution amount.
+- Contribution date.
+- Contribution month.
+- Associated Giving Circles programme.
+- Associated family or funding allocation, where applicable.
+- Payment or receipt reference, where available.
+- Contribution status.
+
+The system shall aggregate contributions by:
+- Individual GC member.
+- Month.
+- Giving Circles programme.
+- Family or funding allocation, where applicable.
+
+The system must distinguish contributions pledged from contributions actually received.
+
+### FR-018: Monthly Expenditure Aggregation
+
+The system shall calculate cumulative expenditure from uploaded and validated receipts.
+
+The system shall aggregate expenditure by:
+- Family.
+- Reporting month.
+- Expense category.
+- Giving Circles programme.
+
+The system must distinguish:
+- Total expenditure submitted.
+- Total expenditure validated.
+- Total expenditure requiring review.
+- Total accepted expenditure, where applicable.
+
+An invoice and its corresponding payment evidence must not be counted as separate expenses.
+
+### FR-019: Excel Reporting and Synchronisation
+
+The system shall support updating or exporting monthly financial summaries into an agreed Excel workbook.
+
+The workbook should include:
+
+| Month | Family | Amount Raised | Total Spent | Difference | Allowable Expense Status | Receipt Status |
+|---|---|---:|---:|---:|---|---|
+
+The system shall:
+- Aggregate monthly contribution records.
+- Aggregate monthly expenditure records.
+- Calculate the difference between amounts raised and spent.
+- Identify financial exceptions.
+- Update or export records without creating duplicate entries.
+- Preserve historical monthly records.
+
+Azure SQL remains the authoritative system of record. Excel is a reporting and operational output unless the project owner explicitly approves another arrangement.
+
+### FR-020: Monthly Financial Reconciliation Alerts
+
+The system shall compare the total amount raised against total expenditure for each relevant family and month.
+
+The system shall flag cases where expenditure is lower than the amount raised.
+
+The alert should include:
+- Family.
+- Month.
+- Total amount raised.
+- Total expenditure.
+- Difference.
+- Number of receipts received.
+- Date of latest qualifying receipt.
+
+The alert is a monitoring exception and must not automatically imply misconduct or expense rejection.
+
+### FR-021: Receipt Inactivity Monitoring
+
+The system shall monitor the period between funding being received and the receipt of supporting expenditure documents.
+
+If a family has not uploaded a qualifying receipt for more than one month following a relevant funding receipt, the system shall generate an alert.
+
+The alert shall:
+- Identify the affected family.
+- Identify the relevant funding receipt date.
+- Display the number of days without a qualifying receipt.
+- Notify the designated NVPC officer and/or Charity Partner.
+- Be recorded in the system.
+- Be cleared or resolved when the required evidence is received or an authorised reviewer records an explanation.
+
+The inactivity period must be configurable.
+
 ---
 
 ## 4. Non-Functional Requirements
