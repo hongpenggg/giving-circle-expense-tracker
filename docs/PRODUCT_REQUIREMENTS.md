@@ -355,24 +355,35 @@ The system must distinguish:
 
 An invoice and its corresponding payment evidence must not be counted as separate expenses.
 
-### FR-019: Excel Reporting and Synchronisation
+### FR-019: Direct SharePoint Excel Workbook Integration
 
-The system shall support updating or exporting monthly financial summaries into an agreed Excel workbook.
+The system shall directly update the existing Giving Circles financial tracking Excel workbook stored in SharePoint.
 
-The workbook should include:
-
-| Month | Family | Amount Raised | Total Spent | Difference | Allowable Expense Status | Receipt Status |
-|---|---|---:|---:|---:|---|---|
+The existing workbook must remain the operational Excel reporting document used by NVPC.
 
 The system shall:
-- Aggregate monthly contribution records.
-- Aggregate monthly expenditure records.
-- Calculate the difference between amounts raised and spent.
-- Identify financial exceptions.
-- Update or export records without creating duplicate entries.
-- Preserve historical monthly records.
+- Connect to the approved SharePoint site and existing Excel workbook.
+- Retrieve and update the designated worksheet or structured Excel Table.
+- Populate monthly GC member contribution figures.
+- Populate monthly family expenditure figures.
+- Calculate or populate the difference between amount raised and total amount spent.
+- Populate allowable-expense exception indicators.
+- Populate receipt submission and overdue status.
+- Record the date and time of successful updates.
 
-Azure SQL remains the authoritative system of record. Excel is a reporting and operational output unless the project owner explicitly approves another arrangement.
+Integration requirements:
+
+1. Azure SQL remains the authoritative source of structured financial records.
+2. The existing SharePoint workbook must be updated directly. Generating a separate Excel export is not an acceptable replacement.
+3. Updates must be idempotent. Reprocessing the same financial data must not create duplicate rows.
+4. Use stable record identifiers to determine whether a row should be inserted or updated.
+5. Preserve existing workbook structure, formulas, formatting and manually maintained NVPC fields.
+6. The system must only modify approved columns and tables.
+7. Failures must be logged and support retry.
+8. NVPC administrators must be able to identify whether the workbook is synchronised with the latest database records.
+9. Changes made by the system must be distinguishable from manual changes.
+
+The exact worksheet names, table names, column mapping and update permissions must be confirmed before integration development.
 
 ### FR-020: Monthly Financial Reconciliation Alerts
 
