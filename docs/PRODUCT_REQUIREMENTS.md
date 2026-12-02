@@ -393,19 +393,35 @@ The alert is a monitoring exception and must not automatically imply misconduct 
 
 ### FR-021: Receipt Inactivity Monitoring
 
-The system shall monitor the period between funding being received and the receipt of supporting expenditure documents.
+When a GC contribution is received and attributed to a family, the family must upload at least one qualifying receipt within one calendar month of the contribution received date.
 
-If a family has not uploaded a qualifying receipt for more than one month following a relevant funding receipt, the system shall generate an alert.
+Requirements:
 
-The alert shall:
-- Identify the affected family.
-- Identify the relevant funding receipt date.
-- Display the number of days without a qualifying receipt.
-- Notify the designated NVPC officer and/or Charity Partner.
-- Be recorded in the system.
-- Be cleared or resolved when the required evidence is received or an authorised reviewer records an explanation.
+1. Record the actual contribution received date.
+2. Calculate the receipt submission deadline as one calendar month after that date.
+3. Check whether at least one qualifying receipt has been successfully received and stored for the family on or after the contribution received date and by the deadline.
+4. A receipt upload satisfies this monitoring requirement even if OCR extraction or financial validation is still pending.
+5. An invoice, bank statement or unrelated document must not automatically qualify as a receipt.
+6. If no qualifying receipt has been uploaded by the deadline, generate an overdue receipt alert.
+7. Notify the designated NVPC officer and/or Charity Partner.
+8. Record the alert, contribution reference, deadline and notification history.
+9. When a qualifying receipt is subsequently uploaded, update the alert status while retaining the historical overdue record.
 
-The inactivity period must be configurable.
+The monitoring requirement is evaluated against each applicable family-level contribution or funding allocation.
+
+A receipt uploaded before the contribution received date does not satisfy the requirement for that contribution.
+
+This is a one-time submission requirement for each applicable contribution, not a recurring requirement to upload a receipt every month after the first receipt has been received.
+
+The system must distinguish:
+- No receipt uploaded.
+- Receipt uploaded and stored.
+- Receipt uploaded but OCR processing is pending.
+- Receipt uploaded but validation is pending.
+- Receipt uploaded and validated.
+- Receipt uploaded after the deadline.
+
+A late receipt may resolve the outstanding requirement but must not erase the historical overdue alert.
 
 ---
 
