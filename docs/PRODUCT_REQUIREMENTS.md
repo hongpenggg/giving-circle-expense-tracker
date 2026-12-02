@@ -1,0 +1,395 @@
+# Product Requirements Document
+
+## Giving Circles Expense Verification & Fund Tracking Platform
+
+**Status:** Proposed  
+**Primary Users:** Families, Charity Partners and NVPC Officers  
+**Primary Interface:** WhatsApp  
+**Administrative Interface:** Web-based officer interface (technology to be confirmed)
+
+---
+
+## 1. Product Scope
+
+The platform manages the collection, submission, validation, monitoring and audit of expenditure incurred by families participating in the Giving Circles programme.
+
+The system is not simply a document-upload application.
+
+It must manage the relationship between:
+
+- Families.
+- Family members.
+- Charity Partners.
+- Giving Circles contributions.
+- Matched funding.
+- Funding allocations.
+- Reporting periods.
+- Supporting documents.
+- Expenses.
+- Validation results.
+- Manual reviews.
+- Programme closure.
+
+## 2. User Roles
+
+### 2.1 Family
+
+A participating family can:
+
+- Register through an authorised invitation.
+- Associate a WhatsApp number with its family account.
+- Upload invoices, receipts and supporting evidence.
+- Accumulate documents before formal submission.
+- Review collected document status.
+- Formally submit documents for a reporting period.
+- Receive deadline reminders.
+- Receive requests for additional information.
+- Receive submission status notifications.
+- Request assistance.
+
+A family must only access its own information.
+
+### 2.2 Charity Partner (CP)
+
+An authorised Charity Partner can:
+
+- Associate with assigned families.
+- Submit supporting documents on behalf of an assigned family.
+- Monitor submission progress for assigned families.
+- Receive document requests.
+- Assist in resolving incomplete submissions.
+
+A CP must not access unrelated families.
+
+A full CP web portal is not assumed for the initial MVP. The required CP interaction channel and interface must be confirmed.
+
+### 2.3 NVPC Officer
+
+An authorised officer can:
+
+- View participating families.
+- View assigned Charity Partners.
+- Manage programme records.
+- Review submitted evidence.
+- Review validation results.
+- Resolve exceptions.
+- Request additional documentation.
+- Record authorised decisions.
+- Monitor funding utilisation.
+- Review submission compliance.
+- View audit history.
+- Export supporting audit records.
+- Manage programme closure.
+
+### 2.4 System Administrator
+
+An authorised system administrator can:
+
+- Manage system users and permissions.
+- Configure integrations.
+- Manage system health.
+- Manage operational settings.
+- Access administrative logs.
+
+Technical administration does not automatically grant authority to approve family expenses.
+
+---
+
+## 3. Core Functional Modules
+
+### FR-001: Programme Management
+
+The system shall support multiple Giving Circles programme records.
+
+Each programme should contain:
+- Programme identifier.
+- Programme name.
+- Start date.
+- End date.
+- Currency.
+- Status.
+- Reporting configuration.
+- Approved expense policy version.
+- Funding rules configuration.
+- Closure information.
+
+Programme status:
+
+- `DRAFT`
+- `ACTIVE`
+- `CLOSING`
+- `CLOSED`
+
+A closed programme must not continue scheduled submission automation.
+
+### FR-002: Family Management
+
+Each family shall have:
+- Unique identifier.
+- Family name or approved display identifier.
+- Programme association.
+- Registered family members.
+- Contact information.
+- WhatsApp association.
+- Assigned Charity Partner.
+- Funding records.
+- Participation status.
+
+Family identity data must be access-controlled.
+
+### FR-003: Member Management
+
+The system shall support multiple registered members per family.
+
+Members shall be used for document-name matching where a submitted document identifies a person.
+
+Name matching must account for spelling differences and OCR uncertainty.
+
+An uncertain match must not automatically result in rejection.
+
+### FR-004: Document Upload
+
+Users shall be able to upload supported documents through WhatsApp.
+
+Supported categories:
+
+1. Invoices.
+2. Receipts.
+3. Bank statements.
+4. Payment transfer evidence, including PayNow proof.
+5. Grocery vouchers with serial numbers.
+
+The original uploaded file must be retained.
+
+### FR-005: Document Collection
+
+Documents must be stored in a draft collection before formal submission.
+
+Users must be able to upload multiple documents throughout a reporting period.
+
+An upload must not automatically close or formally submit the reporting period.
+
+### FR-006: Formal Submission
+
+The system shall support formal submission batches associated with a family and reporting period.
+
+A formal submission must record:
+- Family.
+- Programme.
+- Reporting period.
+- Submitted documents.
+- Submission timestamp.
+- Submitter.
+- Submission status.
+
+Once submitted, the submission must enter the validation workflow.
+
+Changes after formal submission must be recorded in the audit trail.
+
+### FR-007: Recurring Expenses
+
+The system shall support recurring expenses.
+
+During Month 1, families may be required to submit initial invoices for recurring bills, including utilities and telecommunications.
+
+Subsequent submissions may require proof of payment.
+
+The precise recurring-document requirements must be configurable and governed by the approved programme rules.
+
+### FR-008: OCR and Document Extraction
+
+The system shall use Azure AI Document Intelligence as the proposed OCR service.
+
+Extracted fields may include:
+
+- Document type.
+- Merchant or supplier.
+- Document date.
+- Billing period.
+- Total amount.
+- Currency.
+- Purchased items.
+- Account holder.
+- Transaction reference.
+- Voucher serial number.
+- Payment recipient.
+- Payment date.
+
+Each extracted value should have an associated confidence measure where the service provides one.
+
+### FR-009: Expense Validation
+
+The system shall validate expenses against approved programme rules.
+
+Checks include:
+- Reporting-period eligibility.
+- Allowable-expense classification.
+- Family identity where applicable.
+- Required supporting evidence.
+- Payment evidence where applicable.
+- Funding limits.
+- Duplicate indicators.
+
+Each check must generate a traceable result.
+
+### FR-010: Payment Evidence Matching
+
+The system shall support associating:
+- An invoice with its payment receipt.
+- An invoice with a bank statement transaction.
+- A purchase with a transfer record.
+- A voucher with its serial number and purchase record.
+
+The system must not count the invoice and payment evidence as separate expenditure.
+
+### FR-011: Funding Monitoring
+
+The system shall track:
+- Contributions.
+- Matched funding.
+- Allocations.
+- Expenses.
+- Validated expenditure.
+- Pending expenditure.
+- Remaining balance.
+
+The 90% funding rule must remain configurable until its exact interpretation is approved.
+
+### FR-012: Reminders
+
+The system shall generate reminders:
+- Seven days before a submission deadline.
+- On the submission due date.
+- Additional reminders when specifically configured.
+
+Reminder schedules must use the programme's timezone.
+
+A reminder must only be sent once for each scheduled event unless a retry is required because of delivery failure.
+
+### FR-013: Manual Review
+
+The system shall provide a review queue for:
+- Low-confidence extraction.
+- Unknown expense categories.
+- Identity mismatches.
+- Missing documents.
+- Potential duplicates.
+- Funding exceptions.
+- Ambiguous policy cases.
+
+Reviewers must be able to record decisions and reasons.
+
+### FR-014: Audit Trail
+
+The system shall record all material business events.
+
+The original source document must remain retrievable.
+
+Each decision must be traceable to its evidence, validation results and policy version.
+
+### FR-015: Reporting
+
+The system shall support programme-level and family-level reports.
+
+Reports should include:
+- Funding received.
+- Matched funding.
+- Allocations.
+- Expenditure.
+- Remaining balances.
+- Submission completion.
+- Missing documents.
+- Pending reviews.
+- Validation outcomes.
+
+### FR-016: Programme Closure
+
+When a programme reaches closure:
+
+1. Scheduled submission automation must be paused.
+2. NVPC administrators must be notified.
+3. Outstanding submissions and reviews must be identified.
+4. Funding and expenditure must be reconciled.
+5. Final closure checks must be recorded.
+6. Audit records must remain accessible.
+
+Closure must be controlled and auditable.
+
+---
+
+## 4. Non-Functional Requirements
+
+### Performance
+
+- WhatsApp webhooks must acknowledge incoming events promptly.
+- OCR must run asynchronously.
+- Long-running tasks must not block API requests.
+- The application should support concurrent document submissions.
+
+### Reliability
+
+- Duplicate webhook events must not create duplicate expenses.
+- Failed OCR tasks must be recoverable.
+- Temporary integration failures must support retry.
+- Original documents must not be lost when processing fails.
+
+### Security
+
+- Enforce role-based access control.
+- Protect personal and financial information.
+- Encrypt data in transit and at rest.
+- Store secrets outside source control.
+- Restrict document access.
+- Record sensitive administrative actions.
+
+### Maintainability
+
+- Use modular application components.
+- Separate business rules from external integrations.
+- Use database migrations.
+- Write automated tests.
+- Maintain technical and operational documentation.
+
+### Auditability
+
+- Preserve original evidence.
+- Maintain versioned rules.
+- Record validation outcomes.
+- Record reviewer decisions.
+- Maintain traceability between documents, expenses and submissions.
+
+---
+
+## 5. MVP Scope
+
+The first operational MVP should prioritise:
+
+1. Programme and family records.
+2. Family and CP onboarding association.
+3. WhatsApp webhook integration.
+4. Document upload and secure storage.
+5. Draft document collection.
+6. Formal submission batches.
+7. OCR for supported document types.
+8. Deterministic validation engine.
+9. Basic funding monitoring.
+10. Manual review workflow.
+11. Deadline reminders.
+12. Audit logs.
+13. Basic administrative review interface.
+
+RAG, advanced AI classification, predictive analytics and fraud scoring are not prerequisites for the first working MVP.
+
+## 6. Explicitly Out of Scope for Initial MVP
+
+Unless separately approved:
+
+- Autonomous LLM expense approval.
+- Predictive financial modelling.
+- Advanced fraud detection.
+- Fully featured family web portal.
+- Fully featured CP web portal.
+- Automated bank account access.
+- Direct financial transactions.
+- Automatic changes to programme policy based on AI recommendations.
+
