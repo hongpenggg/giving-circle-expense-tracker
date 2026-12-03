@@ -37,6 +37,7 @@ Suggested fields:
 - `timezone`
 - `created_at`
 - `updated_at`
+- `gc_members`
 
 ### 2.2 families
 
@@ -128,12 +129,14 @@ Fields:
 - `programme_id`
 - `family_id`
 - `contribution_type`
+- `contribution_received_date`
 - `amount`
 - `currency`
 - `received_date`
 - `reference`
 - `status`
 - `created_at`
+- `gc_member_id`
 
 Contribution types must distinguish GC contributions and matched funding.
 
@@ -349,6 +352,7 @@ Fields:
 - `delivery_status`
 - `provider_message_id`
 - `created_at`
+- `monitoring_alerts`
 
 ### 2.23 audit_logs
 
@@ -364,6 +368,7 @@ Fields:
 - `reason`
 - `correlation_id`
 - `created_at`
+- `excel_sync_records`
 
 Audit logs must be protected against unauthorised modification.
 

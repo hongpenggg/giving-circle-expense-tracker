@@ -275,7 +275,104 @@ Critical fields include:
 
 The threshold and handling policy must be calibrated through pilot testing.
 
-## 12. Validation Outcome
+## 12. Monthly Amount Raised Versus Amount Spent
+
+**Rule ID:** `FUND-002`
+
+Purpose: Identify monthly expenditure that is lower than the amount raised.
+
+Inputs:
+- Monthly GC contributions received.
+- Monthly expenditure.
+- Relevant family and programme.
+- Reporting month.
+
+Calculation:
+
+`Difference = Amount Raised - Total Amount Spent`
+
+When:
+
+`Total Amount Spent < Amount Raised`
+
+Generate:
+
+`UNDERSPEND_REVIEW`
+
+The alert must show the difference and underlying records.
+
+Important:
+- This is a monitoring rule, not an automatic expense rejection.
+- Do not assume that all funds raised in a month must be spent in that same month.
+- The programme owner must approve whether reconciliation is monthly, cumulative or based on funding receipt cohorts.
+- Pending and unvalidated receipts must be distinguished from validated expenditure.
+- Refunds and adjustments must be handled explicitly.
+
+## 13. Non-Allowable Expenditure Flag
+
+**Rule ID:** `EXP-002`
+
+When an expense does not comply with an approved allowable-expense rule, the system must:
+- Flag the expense.
+- Record the applicable rule.
+- Record the extracted expense description and amount.
+- Generate a validation result.
+- Route uncertain cases for review.
+- Include the expense in exception reporting.
+
+An AI-generated classification alone must not constitute a final rejection.
+
+## 14. Receipt Submission Deadline Following GC Contributions
+
+**Rule ID:** `FUND-003`
+
+When a GC contribution is received and attributed to a family, the family must upload at least one qualifying receipt within one calendar month of the contribution received date.
+
+Requirements:
+
+1. Record the actual contribution received date.
+2. Calculate the receipt submission deadline as one calendar month after that date.
+3. Check whether at least one qualifying receipt has been successfully received and stored for the family on or after the contribution received date and by the deadline.
+4. A receipt upload satisfies this monitoring requirement even if OCR extraction or financial validation is still pending.
+5. An invoice, bank statement or unrelated document must not automatically qualify as a receipt.
+6. If no qualifying receipt has been uploaded by the deadline, generate an overdue receipt alert.
+7. Notify the designated NVPC officer and/or Charity Partner.
+8. Record the alert, contribution reference, deadline and notification history.
+9. When a qualifying receipt is subsequently uploaded, update the alert status while retaining the historical overdue record.
+
+The monitoring requirement is evaluated against each applicable family-level contribution or funding allocation.
+
+A receipt uploaded before the contribution received date does not satisfy the requirement for that contribution.
+
+This is a one-time submission requirement for each applicable contribution, not a recurring requirement to upload a receipt every month after the first receipt has been received.
+
+The system must distinguish:
+- No receipt uploaded.
+- Receipt uploaded and stored.
+- Receipt uploaded but OCR processing is pending.
+- Receipt uploaded but validation is pending.
+- Receipt uploaded and validated.
+- Receipt uploaded after the deadline.
+
+A late receipt may resolve the outstanding requirement but must not erase the historical overdue alert.
+
+## 15. Monthly Excel Reconciliation
+
+**Rule ID:** `RPT-001`
+
+Generate monthly figures for:
+- Amount raised.
+- Total expenditure submitted.
+- Total expenditure validated.
+- Difference between amount raised and expenditure.
+- Non-allowable expenditure exceptions.
+- Receipt submission status.
+
+Use Azure SQL as the authoritative data source.
+
+Excel updates must be traceable and idempotent.
+
+## 16. Validation Outcome
 
 Each rule execution must generate:
 
@@ -302,7 +399,7 @@ Do not use `APPROVED` to mean that OCR or automated checks passed.
 
 Reserve formal acceptance or approval for the authorised programme process.
 
-## 13. Rule Execution Principles
+## 17. Rule Execution Principles
 
 - Rules must be deterministic.
 - Rules must be independently testable.

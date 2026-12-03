@@ -161,6 +161,26 @@ Supported categories:
 
 The original uploaded file must be retained.
 
+The platform must support receiving images and documents through WhatsApp.
+
+Supported formats should include:
+- JPEG / JPG.
+- PNG.
+- PDF.
+
+The system shall:
+- Download incoming WhatsApp media.
+- Preserve the original image or document.
+- Store the file in the designated SharePoint document repository.
+- Associate the file with the correct family.
+- Record the upload date and time.
+- Process supported images and documents through the OCR pipeline.
+- Retain original files even when extraction fails.
+
+SharePoint must organise documents using an agreed structure based on programme, family and reporting period.
+
+An alternative family-facing upload channel may be introduced later if WhatsApp is insufficient.
+
 ### FR-005: Document Collection
 
 Documents must be stored in a draft collection before formal submission.
@@ -314,6 +334,125 @@ When a programme reaches closure:
 6. Audit records must remain accessible.
 
 Closure must be controlled and auditable.
+
+### FR-017: Monthly GC Member Contribution Tracking
+
+The system shall support recording contributions raised from individual Giving Circles members.
+
+Each contribution record must capture:
+- GC member.
+- Contribution amount.
+- Contribution date.
+- Contribution month.
+- Associated Giving Circles programme.
+- Associated family or funding allocation, where applicable.
+- Payment or receipt reference, where available.
+- Contribution status.
+
+The system shall aggregate contributions by:
+- Individual GC member.
+- Month.
+- Giving Circles programme.
+- Family or funding allocation, where applicable.
+
+The system must distinguish contributions pledged from contributions actually received.
+
+### FR-018: Monthly Expenditure Aggregation
+
+The system shall calculate cumulative expenditure from uploaded and validated receipts.
+
+The system shall aggregate expenditure by:
+- Family.
+- Reporting month.
+- Expense category.
+- Giving Circles programme.
+
+The system must distinguish:
+- Total expenditure submitted.
+- Total expenditure validated.
+- Total expenditure requiring review.
+- Total accepted expenditure, where applicable.
+
+An invoice and its corresponding payment evidence must not be counted as separate expenses.
+
+### FR-019: Direct SharePoint Excel Workbook Integration
+
+The system shall directly update the existing Giving Circles financial tracking Excel workbook stored in SharePoint.
+
+The existing workbook must remain the operational Excel reporting document used by NVPC.
+
+The system shall:
+- Connect to the approved SharePoint site and existing Excel workbook.
+- Retrieve and update the designated worksheet or structured Excel Table.
+- Populate monthly GC member contribution figures.
+- Populate monthly family expenditure figures.
+- Calculate or populate the difference between amount raised and total amount spent.
+- Populate allowable-expense exception indicators.
+- Populate receipt submission and overdue status.
+- Record the date and time of successful updates.
+
+Integration requirements:
+
+1. Azure SQL remains the authoritative source of structured financial records.
+2. The existing SharePoint workbook must be updated directly. Generating a separate Excel export is not an acceptable replacement.
+3. Updates must be idempotent. Reprocessing the same financial data must not create duplicate rows.
+4. Use stable record identifiers to determine whether a row should be inserted or updated.
+5. Preserve existing workbook structure, formulas, formatting and manually maintained NVPC fields.
+6. The system must only modify approved columns and tables.
+7. Failures must be logged and support retry.
+8. NVPC administrators must be able to identify whether the workbook is synchronised with the latest database records.
+9. Changes made by the system must be distinguishable from manual changes.
+
+The exact worksheet names, table names, column mapping and update permissions must be confirmed before integration development.
+
+### FR-020: Monthly Financial Reconciliation Alerts
+
+The system shall compare the total amount raised against total expenditure for each relevant family and month.
+
+The system shall flag cases where expenditure is lower than the amount raised.
+
+The alert should include:
+- Family.
+- Month.
+- Total amount raised.
+- Total expenditure.
+- Difference.
+- Number of receipts received.
+- Date of latest qualifying receipt.
+
+The alert is a monitoring exception and must not automatically imply misconduct or expense rejection.
+
+### FR-021: Receipt Inactivity Monitoring
+
+When a GC contribution is received and attributed to a family, the family must upload at least one qualifying receipt within one calendar month of the contribution received date.
+
+Requirements:
+
+1. Record the actual contribution received date.
+2. Calculate the receipt submission deadline as one calendar month after that date.
+3. Check whether at least one qualifying receipt has been successfully received and stored for the family on or after the contribution received date and by the deadline.
+4. A receipt upload satisfies this monitoring requirement even if OCR extraction or financial validation is still pending.
+5. An invoice, bank statement or unrelated document must not automatically qualify as a receipt.
+6. If no qualifying receipt has been uploaded by the deadline, generate an overdue receipt alert.
+7. Notify the designated NVPC officer and/or Charity Partner.
+8. Record the alert, contribution reference, deadline and notification history.
+9. When a qualifying receipt is subsequently uploaded, update the alert status while retaining the historical overdue record.
+
+The monitoring requirement is evaluated against each applicable family-level contribution or funding allocation.
+
+A receipt uploaded before the contribution received date does not satisfy the requirement for that contribution.
+
+This is a one-time submission requirement for each applicable contribution, not a recurring requirement to upload a receipt every month after the first receipt has been received.
+
+The system must distinguish:
+- No receipt uploaded.
+- Receipt uploaded and stored.
+- Receipt uploaded but OCR processing is pending.
+- Receipt uploaded but validation is pending.
+- Receipt uploaded and validated.
+- Receipt uploaded after the deadline.
+
+A late receipt may resolve the outstanding requirement but must not erase the historical overdue alert.
 
 ---
 
